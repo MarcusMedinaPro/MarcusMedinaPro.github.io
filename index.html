@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MarcusMedinaPro · Fluent libraries for .NET</title>
+  <meta name="description" content="Open-source .NET libraries on NuGet: unit conversion, text helpers, pattern matching and decision analysis, written as fluent calls. MIT licensed.">
+  <link rel="canonical" href="https://marcusmedinapro.github.io/">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F2F4F7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0C1626" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MarcusMedinaPro · Fluent libraries for .NET">
+  <meta property="og:description" content="Small .NET libraries that read like sentences. Published on NuGet, MIT licensed.">
+  <meta property="og:url" content="https://marcusmedinapro.github.io/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23F4C20D'/%3E%3Cpath d='M6 26V8h4l6 9 6-9h4v18h-4V15l-6 9-6-9v11z' fill='%231A2233'/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face { font-family: "Familjen Grotesk"; src: url("fonts/familjen-grotesk.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+    @font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrains-mono.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
+
+    :root {
+      color-scheme: light dark;
+      --paper: #F2F4F7;
+      --panel: #FFFFFF;
+      --ink: #0F1B2D;
+      --muted: #4A5A70;
+      --line: #CBD3DE;
+      --blue: #1F4FD8;
+      --rule: #F4C20D;
+      --rule-ink: #1A2233;
+      --code-kw: #1F4FD8;
+      --code-cm: #5C6B80;
+      --code-num: #A14A00;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #0C1626;
+        --panel: #12233B;
+        --ink: #E8EEF7;
+        --muted: #A3B3C9;
+        --line: #26384F;
+        --blue: #8FB0FF;
+        --code-kw: #8FB0FF;
+        --code-cm: #8FA0B8;
+        --code-num: #F2B36B;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Familjen Grotesk", system-ui, sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.55;
+      overflow-wrap: break-word;
+    }
+    a { color: var(--blue); text-underline-offset: 0.18em; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-radius: 4px; }
+    .skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: var(--paper); padding: 12px 16px; z-index: 10; }
+    .skip:focus { left: 8px; top: 8px; }
+    .wrap { width: min(1080px, 100% - 40px); margin-inline: auto; }
+
+    header.top { padding-block: 14px; }
+    header.top .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 20px; }
+    .wordmark { font-weight: 700; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+    .wordmark b { color: var(--blue); font-weight: 700; }
+    nav.top a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 4px; margin-left: 12px; color: var(--ink); }
+
+    .hero { padding-block: clamp(28px, 6vw, 72px) clamp(40px, 7vw, 88px); }
+    .hero .wrap { display: grid; gap: clamp(28px, 5vw, 56px); align-items: center; }
+    @media (min-width: 880px) { .hero .wrap { grid-template-columns: 1fr 1.1fr; } }
+    h1 {
+      margin: 0 0 20px;
+      font-size: clamp(2.5rem, 6.4vw, 4.6rem);
+      line-height: 1.02;
+      letter-spacing: -0.025em;
+      font-weight: 700;
+      text-wrap: balance;
+    }
+    .lead { max-width: 34em; font-size: 1.1875rem; color: var(--muted); margin: 0 0 28px; }
+    .cta { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
+    .btn-primary {
+      display: inline-flex; align-items: center; min-height: 48px; padding-inline: 22px;
+      background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 600; border-radius: 6px;
+    }
+    .btn-primary:hover { background: var(--blue); }
+    .cta .plain { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); }
+
+    .sample { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+    .ruler {
+      height: 30px;
+      background-color: var(--rule);
+      background-image:
+        linear-gradient(90deg, var(--rule-ink) 1px, transparent 1px),
+        linear-gradient(90deg, var(--rule-ink) 1px, transparent 1px);
+      background-size: 8px 9px, 40px 17px;
+      background-position: 0 100%, 0 100%;
+      background-repeat: repeat-x;
+    }
+    .sample pre {
+      margin: 0; padding: 20px 20px 8px; overflow-x: auto;
+      font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.9rem; line-height: 1.75;
+    }
+    .sample .kw { color: var(--code-kw); }
+    .sample .cm { color: var(--code-cm); }
+    .sample .num { color: var(--code-num); }
+    .sample figcaption { padding: 4px 20px 16px; font-size: 0.875rem; color: var(--muted); }
+
+    section.block { padding-block: clamp(32px, 5vw, 56px); border-top: 1px solid var(--line); }
+    h2 { margin: 0 0 8px; font-size: clamp(1.75rem, 3.6vw, 2.5rem); line-height: 1.1; letter-spacing: -0.02em; }
+    .intro { margin: 0 0 32px; color: var(--muted); max-width: 38em; }
+    h3 { margin: 36px 0 4px; font-size: 1.25rem; letter-spacing: -0.01em; }
+    .count { margin-left: 6px; font-family: "JetBrains Mono", monospace; font-size: 0.8125rem; font-weight: 400; color: var(--muted); }
+
+    .pkgs { list-style: none; margin: 0; padding: 0; }
+    .pkg { display: grid; gap: 4px 24px; padding-block: 14px; border-top: 1px solid var(--line); align-items: center; }
+    @media (min-width: 720px) { .pkg { grid-template-columns: 1fr auto; } }
+    .pkg-name { font-family: "JetBrains Mono", monospace; font-size: 0.9375rem; font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
+    .pkg-name:hover { text-decoration: underline; }
+    .ns { color: var(--muted); font-weight: 400; }
+    .pkg p { margin: 2px 0 0; color: var(--muted); max-width: 46em; }
+    .pkg-actions { display: flex; gap: 8px; align-items: center; }
+    .btn-copy {
+      min-height: 44px; min-width: 112px; padding-inline: 14px; cursor: pointer;
+      font: inherit; font-size: 0.9375rem; font-weight: 600;
+      color: var(--ink); background: transparent; border: 1.5px solid var(--ink); border-radius: 6px;
+    }
+    .btn-copy:hover { background: var(--ink); color: var(--paper); }
+    .btn-copy[data-state="done"] { background: var(--rule); border-color: var(--rule); color: var(--rule-ink); }
+    .btn-link { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 10px; }
+
+    .others { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 40px; }
+    @media (min-width: 720px) { .others { grid-template-columns: 1fr 1fr; } }
+    .others li { padding-block: 14px; border-top: 1px solid var(--line); }
+    .others a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+    .others p { margin: 0; color: var(--muted); }
+
+    footer { border-top: 1px solid var(--line); padding-block: 28px 48px; color: var(--muted); font-size: 0.9375rem; }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: 4px 24px; justify-content: space-between; align-items: center; }
+    footer nav a { display: inline-flex; align-items: center; min-height: 44px; margin-right: 16px; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#packages">Skip to packages</a>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="wordmark" href="./">MarcusMedina<b>Pro</b></a>
+      <nav class="top" aria-label="Elsewhere">
+        <a href="https://github.com/MarcusMedinaPro">GitHub</a>
+        <a href="https://www.nuget.org/packages?q=MarcusMedina">NuGet</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <h1>Small .NET libraries that read like sentences.</h1>
+          <p class="lead">Unit conversion, text helpers, pattern matching and decision matrices, written as fluent calls and published on NuGet under the MIT licence.</p>
+          <div class="cta">
+            <a class="btn-primary" href="#packages">Browse packages</a>
+            <a class="plain" href="https://github.com/MarcusMedinaPro">See the source</a>
+          </div>
+        </div>
+        <figure class="sample">
+          <div class="ruler" aria-hidden="true"></div>
+          <pre><code><span class="kw">Distance</span> trip = <span class="num">42</span>.Kilometers();
+<span class="kw">double</span> miles = trip.ToMiles();      <span class="cm">// ≈ 26.1</span>
+
+<span class="kw">Distance</span> star = <span class="num">4.24</span>.LightYears();
+<span class="kw">double</span> parsecs = star.ToParsecs();  <span class="cm">// ≈ 1.3</span>
+
+<span class="kw">Distance</span> oldMap = <span class="num">10</span>.Alnar();    <span class="cm">// old Swedish unit</span>
+<span class="kw">bool</span> farther = star &gt; trip;       <span class="cm">// true</span></code></pre>
+          <figcaption>From <a href="https://www.nuget.org/packages/MarcusMedina.Units.Distance">MarcusMedina.Units.Distance</a></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="block" id="packages">
+      <div class="wrap">
+        <h2>Packages</h2>
+        <p class="intro">Each one installs with a single command. Copy it, or open the package on NuGet for versions and docs.</p>
+    <section class="group" aria-labelledby="g-unit">
+      <h3 id="g-unit">Unit conversion <span class="count">8</span></h3>
+      <ul class="pkgs">
+        <li class="pkg">
+          <div class="pkg-main">
+            <a class="pkg-name" href="https://www.nuget.org/packages/MarcusMedina.Units.Area"><span class="ns">MarcusMedina.</span>Units.Area</a>
+            <p>Metric, US, British and historical Swedish units, from m² to tunnland.</p>
+          </div>
+          <div class="pkg-actions">
+            <button class="btn-copy" type="button" data-cmd="dotnet add package MarcusMedina.Units.Area" aria-label="Copy install command for MarcusMedina.Units.Area">Copy install</button>
+            <a class="btn-link" href="https://github.com/MarcusMedinaPro/MarcusMedina.Units.Area">Source</a>
+          </div>
+        </li>
+        <li class="pkg">
+          <div class="pkg-main">
+            <a class="pkg-name" href="https://www.nuget.org/packages/MarcusMedina.Units.Distance"><span class="ns">MarcusMedina.</span>Units.Distance</a>
+            <p>From ångström to gigaparsec, including old Swedish units like the aln and famn.</p>
+          </div>
+          <div class="pkg-actions">
+            <button class="btn-copy" type="button" data-cmd="dotnet add package MarcusMedina.Units.Distance" aria-label="Copy install command for MarcusMedina.Units.Distance">Copy install</button>
+            <a class="btn-link" href="https://github.com/MarcusMedinaPro/MarcusMedina.Units.Distance">Source</a>
+          </div>
+        </li>
+        <li class="pkg">
+          <div class="pkg-main">
+            <a class="pkg-name" href="https://www.nuget.org/packages/MarcusMedina.Units.Energy"><span class="ns">MarcusMedina.</span>Units.Energy</a>
+            <p>Metric, scientific and US customary units.</p>
+          </div>
+          <div class="pkg-actions">
+            <button class="btn-copy" type="button" data-cmd="dotnet add package MarcusMedina.Units.Energy" aria-label="Copy install command for MarcusMedina.Units.Energy">Copy install</button>
+            <a class="btn-link" href="https://github.com/MarcusMedinaPro/MarcusMedina.Units.Energy">Source</a>
+          </div>
+        </li>
+        <li class="pkg">
+          <div class="pkg-main">
+            <a class="pkg-name" href="https://www.nuget.org/packages/MarcusMedina.Units.Pressure"><span class="ns">MarcusMedina.</span>Units.Pressure</a>
+            <p>Metric, scientific and US customary units.</p>
+          </div>
+          <div class="pkg-actions">
+            <button class="btn-copy" type="button" data-cmd="dotnet add package MarcusMedina.Units.Pressure" aria-label="Copy install command for MarcusMedina.Units.Pressure">Copy install</button>
+            <a class="btn-link" href="https://github.com/MarcusMedinaPro/MarcusMedina.Units.Pressure">Source</a>
+          </div>
+        </li>
+        <li class="pkg">
+          <div class="pkg-main">
+            <a class="pkg-name" href="https://www.nuget.org/packages/MarcusMedina.Units.Speed"><span class="ns">MarcusMedina.</span>Units.Speed</a>
+            <p>Metric, US, nautical and scientific units.</p>
+          </div>
+          <div class="pkg-actions">
+            <button class="btn-copy" type="button" data-cmd="dotnet add package MarcusMedina.Units.Speed" aria-label="Copy install command for MarcusMedina.Units.Speed">Copy install</button>
+            <a class="btn-link" href="https://github.com/MarcusMedinaPro/MarcusMedina.Units.Speed">Source</a>
+          </div>
+        </li>
+        <li class="pkg">
+          <div class="pkg-main">
+            <a class="pkg-name" href="https://www.nuget.org/packages/MarcusMedina.Units.Temperature"><span class="ns">MarcusMedina.</span>Units.Temperature</a>
+            <p>Metric, US customary and historical scales.</p>
+          </div>
+          <div class="pkg-actions">
+            <button class="btn-copy" type="button" data-cmd="dotnet add package MarcusMedina.Units.Temperature" aria-label="Copy install command for MarcusMedina.Units.Temperature">Copy install</button>
+            <a class="btn-link" href="https://github.com/MarcusMedinaPro/MarcusMedina.Units.Temperature">Source</a>
+          </div>
+        </li>
+        <li class="pkg">
+          <div class="pkg-main">
+            <a class="pkg-name" href="https://www.nuget.org/packages/MarcusMedina.Units.Volume"><span class="ns">MarcusMedina.</span>Units.Volume</a>
+            <p>Metric, US customary, British imperial and historical Swedish units.</p>
+          </div>
+          <div class="pkg-actions">
+            <button class="btn-copy" type="button" data-cmd="dotnet add package MarcusMedina.Units.Volume" aria-label="Copy install command for MarcusMedina.Units.Volume">Copy install</button>
+            <a class="btn-link" href="https://github.com/MarcusMedinaPro/MarcusMedina.Units.Volume">Source</a>
+          </div>
+        </li>
+        <li class="pkg">
+          <div class="pkg-main">
+            <a class="pkg-name" href="https://www.nuget.org/packages/MarcusMedina.Units.Weight"><span class="ns">MarcusMedina.</span>Units.Weight</a>
+            <p>Metric, British (imperial, Troy, Apothecary), US customary and historical Swedish units.</p>
+          </div>
+          <div class="pkg-actions">
+            <button class="btn-copy" type="button" data-cmd="dotnet add package MarcusMedina.Units.Weight" aria-label="Copy install command for MarcusMedina.Units.Weight">Copy install</button>
+            <a class="btn-link" href="https://github.com/MarcusMedinaPro/MarcusMedina.Units.Weight">Source</a>
+          </div>
+        </li>
+      </ul>
+    </section>
+    <section class="group" aria-labelledby="g-fluent">
+      <h3 id="g-fluent">Fluent builders <span class="count">7</span></h3>
+      <ul class="pkgs">
+        <li class="pkg">
+          <div class="pkg-main">
+            <a class="pkg-name" href="https://www.nuget.org/packages/MarcusMedina.Fluent.Text"><span class="ns">MarcusMedina.</span>Fluent.Text</a>
+            <p>String extensions for casing, counting, line endings, validation and more. One call per confusion.</p>
+          </div>
+          <div class="pkg-actions">
+            <button class="btn-copy" type="button" data-cmd="dotnet add package MarcusMedina.Fluent.Text" aria-label="Copy install command for MarcusMedina.Fluent.Text">Copy install</button>
+            <a class="btn-link" href="https://github.com/MarcusMedinaPro/MarcusMedina.Fluent.Text">Source</a>
+          </div>
+        </li>
+        <li class="pkg">
+          <div class="pkg-main">
+            <a class="pkg-name" href="https://www.nuget.org/packages/MarcusMedina.Fluent.Pattern"><span class="ns">MarcusMedina.</span>Fluent.Pattern</a>
+            <p>SQL-style LIKE and IN, fuzzy matching, string type detection, palindromes and anagrams.</p>
+          </div>
+          <div class="pkg-actions">
+            <button class="btn-copy" type="button" data-cmd="dotnet add package MarcusMedina.Fluent.Pattern" aria-label="Copy install command for MarcusMedina.Fluent.Pattern">Copy install</button>
+            <a class="btn-link" href="https://github.com/MarcusMedinaPro/MarcusMedina.Fluent.Pattern">Source</a>
+          </div>
+        </li>
+        <li class="pkg">
+          <div class="pkg-main">
+            <a class="pkg-name" href="https://www.nuget.org/packages/MarcusMedina.Fluent.Decision"><span class="ns">MarcusMedina.</span>Fluent.Decision</a>
+            <p>Weighted criteria, options and recommendations for structured decision analysis.</p>
+          </div>
+          <div class="pkg-actions">
+            <button class="btn-copy" type="button" data-cmd="dotnet add package MarcusMedina.Fluent.Decision" aria-label="Copy install command for MarcusMedina.Fluent.Decision">Copy install</button>
+            <a class="btn-link" href="https://github.com/MarcusMedinaPro/MarcusMedina.Fluent.Decision">Source</a>
+          </div>
+        </li>
+        <li class="pkg">
+          <div class="pkg-main">
+            <a class="pkg-name" href="https://www.nuget.org/packages/MarcusMedina.Fluent.TypedMath"><span class="ns">MarcusMedina.</span>Fluent.TypedMath</a>
+            <p>Type-safe fluent mathematical operations.</p>
+          </div>
+          <div class="pkg-actions">
+            <button class="btn-copy" type="button" data-cmd="dotnet add package MarcusMedina.Fluent.TypedMath" aria-label="Copy install command for MarcusMedina.Fluent.TypedMath">Copy install</button>
+            <a class="btn-link" href="https://github.com/MarcusMedinaPro/MarcusMedina.Fluent.TypedMath">Source</a>
+          </div>
+        </li>
+        <li class="pkg">
+          <div class="pkg-main">
+            <a class="pkg-name" href="https://www.nuget.org/packages/MarcusMedina.Fluent.Data"><span class="ns">MarcusMedina.</span>Fluent.Data</a>
+            <p>Read and write CSV, JSON and XML with one fluent API.</p>
+          </div>
+          <div class="pkg-actions">
+            <button class="btn-copy" type="button" data-cmd="dotnet add package MarcusMedina.Fluent.Data" aria-label="Copy install command for MarcusMedina.Fluent.Data">Copy install</button>
+            <a class="btn-link" href="https://github.com/MarcusMedinaPro/MarcusMedina.Fluent.Data">Source</a>
+          </div>
+        </li>
+        <li class="pkg">
+          <div class="pkg-main">
+            <a class="pkg-name" href="https://www.nuget.org/packages/MarcusMedina.Fluent.Data.Sql"><span class="ns">MarcusMedina.</span>Fluent.Data.Sql</a>
+            <p>SQL-style string extensions.</p>
+          </div>
+          <div class="pkg-actions">
+            <button class="btn-copy" type="button" data-cmd="dotnet add package MarcusMedina.Fluent.Data.Sql" aria-label="Copy install command for MarcusMedina.Fluent.Data.Sql">Copy install</button>
+            <a class="btn-link" href="https://github.com/MarcusMedinaPro/MarcusMedina.Fluent.Data.Sql">Source</a>
+          </div>
+        </li>
+        <li class="pkg">
+          <div class="pkg-main">
+            <a class="pkg-name" href="https://www.nuget.org/packages/MarcusMedina.Maths.Algebra"><span class="ns">MarcusMedina.</span>Maths.Algebra</a>
+            <p>A fluent algebra builder.</p>
+          </div>
+          <div class="pkg-actions">
+            <button class="btn-copy" type="button" data-cmd="dotnet add package MarcusMedina.Maths.Algebra" aria-label="Copy install command for MarcusMedina.Maths.Algebra">Copy install</button>
+            <a class="btn-link" href="https://github.com/MarcusMedinaPro/MarcusMedina.Maths.Algebra">Source</a>
+          </div>
+        </li>
+      </ul>
+    </section>
+    <section class="group" aria-labelledby="g-utilities">
+      <h3 id="g-utilities">Utilities <span class="count">2</span></h3>
+      <ul class="pkgs">
+        <li class="pkg">
+          <div class="pkg-main">
+            <a class="pkg-name" href="https://www.nuget.org/packages/MarcusMedina.IO.JsonFile"><span class="ns">MarcusMedina.</span>IO.JsonFile</a>
+            <p>Save and load any object as a JSON file.</p>
+          </div>
+          <div class="pkg-actions">
+            <button class="btn-copy" type="button" data-cmd="dotnet add package MarcusMedina.IO.JsonFile" aria-label="Copy install command for MarcusMedina.IO.JsonFile">Copy install</button>
+            <a class="btn-link" href="https://github.com/MarcusMedinaPro/MarcusMedina.IO.JsonFile">Source</a>
+          </div>
+        </li>
+        <li class="pkg">
+          <div class="pkg-main">
+            <a class="pkg-name" href="https://www.nuget.org/packages/MarcusMedina.Reflection.ClassEnumerator"><span class="ns">MarcusMedina.</span>Reflection.ClassEnumerator</a>
+            <p>Find and enumerate classes by type.</p>
+          </div>
+          <div class="pkg-actions">
+            <button class="btn-copy" type="button" data-cmd="dotnet add package MarcusMedina.Reflection.ClassEnumerator" aria-label="Copy install command for MarcusMedina.Reflection.ClassEnumerator">Copy install</button>
+            <a class="btn-link" href="https://github.com/MarcusMedinaPro/MarcusMedina.Reflection.ClassEnumerator">Source</a>
+          </div>
+        </li>
+      </ul>
+    </section>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="wrap">
+        <h2>Also public</h2>
+        <p class="intro">Tools and experiments that are not NuGet packages.</p>
+        <ul class="others">
+      <li><a href="https://github.com/MarcusMedinaPro/MultiSearch">MultiSearch</a><p>A Chrome extension that switches between popular search engines in one click, with no retyping.</p></li>
+      <li><a href="https://github.com/MarcusMedinaPro/bash-themes">bash-themes</a><p>Switch terminal colour themes live from Bash, using OSC escape codes.</p></li>
+      <li><a href="https://github.com/MarcusMedinaPro/DockerLamp">DockerLamp</a><p>A LAMP stack in Docker for Windows users who want to play with PHP.</p></li>
+      <li><a href="https://github.com/MarcusMedinaPro/TopWinPrio">TopWinPrio</a><p>The source of an old tool, recovered by decompiling it after the original was lost.</p></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>Made by Marcus Medina. MIT licensed.</span>
+      <nav aria-label="Related sites">
+        <a href="https://marcusmedina.github.io/">Playground</a>
+        <a href="https://marcusmedina.pro">marcusmedina.pro</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll(".btn-copy").forEach(function (btn) {
+      var original = btn.textContent;
+      btn.addEventListener("click", function () {
+        navigator.clipboard.writeText(btn.dataset.cmd).then(function () {
+          btn.textContent = "Copied";
+          btn.dataset.state = "done";
+        }, function () {
+          btn.textContent = "Copy failed";
+        }).finally(function () {
+          setTimeout(function () { btn.textContent = original; delete btn.dataset.state; }, 1800);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
