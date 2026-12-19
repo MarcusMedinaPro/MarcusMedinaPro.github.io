@@ -1,0 +1,7 @@
+# MarcusMedinaPro
+
+> Open-source .NET libraries on NuGet: unit conversion, text helpers, pattern matching and decision analysis, written as fluent calls. MIT licensed.
+
+## About
+
+Author: Marcus Ackre Medina (https://marcusmedina.github.io/). Source: https://github.com/MarcusMedina . Free to use; see each repository for its licence.

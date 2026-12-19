@@ -1,0 +1,9 @@
+# Everything here is open and free to read, index and cite.
+# To opt out of AI training only, add per crawler, e.g.:
+#   User-agent: GPTBot
+#   Disallow: /
+# (robots.txt is honour-system only; it is not enforcement.)
+User-agent: *
+Allow: /
+
+Sitemap: https://marcusmedinapro.github.io/sitemap.xml

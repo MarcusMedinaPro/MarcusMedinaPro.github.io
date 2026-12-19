@@ -1,0 +1,21 @@
+{
+  "name": "MarcusMedinaPro",
+  "title": "MarcusMedinaPro · Fluent libraries for .NET",
+  "description": "Open-source .NET libraries on NuGet: unit conversion, text helpers, pattern matching and decision analysis, written as fluent calls. MIT licensed.",
+  "tagline": "Fluent libraries for .NET",
+  "languages": [
+    "en"
+  ],
+  "schema_type": "WebSite",
+  "bg": "#0C1626",
+  "fg": "#F2F4F7",
+  "keywords": [
+    ".NET",
+    "NuGet",
+    "fluent API",
+    "C#"
+  ],
+  "listed": false,
+  "url": "https://marcusmedinapro.github.io/",
+  "social_description": "Small .NET libraries that read like sentences. Published on NuGet, MIT licensed."
+}
